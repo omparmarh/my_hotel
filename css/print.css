@@ -1,0 +1,65 @@
+@media print {
+  body * { visibility: hidden !important; }
+
+  #receipt-print,
+  #receipt-print * { visibility: visible !important; }
+
+  #receipt-print {
+    display: block !important;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 80mm;
+    font-size: 11px;
+    font-family: 'Courier New', Courier, monospace;
+    padding: 4mm;
+    margin: 0;
+    background: white;
+    color: #000;
+  }
+
+  .receipt-header { text-align: center; margin-bottom: 3mm; }
+  .receipt-logo   { width: 30mm; display: block; margin: 0 auto 2mm; }
+  .receipt-hotel-name { font-size: 14px; font-weight: bold; margin: 0; }
+  .receipt-address,
+  .receipt-date,
+  .receipt-order-id { font-size: 9px; margin: 0.5mm 0; color: #333; }
+  .receipt-table,
+  .receipt-customer,
+  .receipt-waiter  { font-size: 10px; margin: 0.5mm 0; }
+
+  .receipt-divider { border: none; border-top: 1px dashed #555; margin: 2mm 0; }
+
+  .receipt-items { width: 100%; border-collapse: collapse; margin: 1mm 0; }
+  .receipt-items th {
+    font-size: 9px; text-align: left; padding: 1mm 0;
+    border-bottom: 1px solid #000; text-transform: uppercase;
+  }
+  .receipt-items td { font-size: 10px; padding: 1mm 0; vertical-align: top; }
+  .receipt-items .col-qty   { text-align: center; width: 10mm; }
+  .receipt-items .col-price { text-align: right; width: 16mm; }
+  .receipt-items .col-total { text-align: right; width: 18mm; }
+  .receipt-items .item-instruction {
+    font-size: 8px; font-style: italic; color: #555; padding: 0 0 1mm 0;
+  }
+
+  .receipt-totals { margin: 2mm 0; }
+  .receipt-totals div {
+    display: flex; justify-content: space-between;
+    font-size: 10px; padding: 0.5mm 0;
+  }
+  .receipt-grand-total {
+    font-weight: bold !important; font-size: 13px !important;
+    border-top: 1px solid #000; padding-top: 1mm !important; margin-top: 1mm;
+  }
+
+  .receipt-footer {
+    text-align: center; font-size: 9px; margin-top: 2mm;
+    color: #333; line-height: 1.4;
+  }
+
+  /* Hide everything else absolutely */
+  #app-shell, #auth-root, #loading-overlay, #toast-container, #push-prompt {
+    display: none !important;
+  }
+}
